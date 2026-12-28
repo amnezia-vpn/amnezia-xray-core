@@ -3,6 +3,7 @@ package api
 import (
 	statsService "github.com/xtls/xray-core/app/stats/command"
 	"github.com/xtls/xray-core/main/commands/base"
+	"google.golang.org/grpc"
 )
 
 var cmdQueryStats = &base.Command{
@@ -47,7 +48,7 @@ func executeQueryStats(cmd *base.Command, args []string) {
 		Pattern: *pattern,
 		Reset_:  *reset,
 	}
-	resp, err := client.QueryStats(ctx, r)
+	resp, err := client.QueryStats(ctx, r, grpc.MaxCallRecvMsgSize(16<<20))
 	if err != nil {
 		base.Fatalf("failed to query stats: %s", err)
 	}
